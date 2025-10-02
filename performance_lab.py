@@ -7,17 +7,28 @@
 # Output: 3
 
 def most_frequent(numbers):
-    # Your code here
-    pass
+    if not numbers:
+        return None
+    freq = {}
+    for num in numbers:
+        freq[num] = freq.get(num, 0) + 1
+    # find key with max value
+    most_common = None
+    max_count = 0
+    for num, count in freq.items():
+        if count > max_count:
+            max_count = count
+            most_common = num
+    return most_common
 
 """
 Time and Space Analysis for problem 1:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case: 0(n) - need to look at each element
+- Worst-case: 0(n)
+- Average-case: 0(n)
+- Space complexity: 0(k) where k is number of unique elements
+- Why this approach? We need to count occurrences, so a hash map is efficient.
+- Could it be optimized? Not significantly for time complexity.
 """
 
 
@@ -29,17 +40,21 @@ Time and Space Analysis for problem 1:
 # Output: [4, 5, 6, 7]
 
 def remove_duplicates(nums):
-    # Your code here
-    pass
-
+    seen = set()
+    result = []
+    for num in nums:
+        if num not in seen:
+            seen.add(num)
+            result.append(num)
+    return result
 """
 Time and Space Analysis for problem 2:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case: 0(n)
+- Worst-case: 0(n)
+- Average-case: 0(n)
+- Space complexity: set plus result list, so 0(n) in worst case
+- Why this approach? it is 0(1) average time to check membership in a set.
+- Could it be optimized? Not without losing order.
 """
 
 
@@ -52,17 +67,23 @@ Time and Space Analysis for problem 2:
 # Output: [(1, 4), (2, 3)]
 
 def find_pairs(nums, target):
-    # Your code here
-    pass
+    seen = set()
+    pairs = []
+    for num in nums:
+        complement = target - num
+        if complement in seen:
+            pairs.append((complement, num))
+        seen.add(num)
+    return pairs
 
 """
 Time and Space Analysis for problem 3:
-- Best-case:
-- Worst-case:
-- Average-case:
-- Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Best-case: 0(n)
+- Worst-case: 0(n)
+- Average-case: 0(n)
+- Space complexity: 0(n) for the seen set and pairs list
+- Why this approach? Looks up in constant time
+- Could it be optimized? Not much further without sorting first
 """
 
 
@@ -75,16 +96,22 @@ Time and Space Analysis for problem 3:
 # add_n_items(6) → should print when resizing happens.
 
 def add_n_items(n):
-    # Your code here
-    pass
+    capacity = 1
+    arr = []
+    for i in range(n):
+        if len(arr) == capacity:
+            print(f"Resizing from {capacity} to {capacity * 2}")
+            capacity *= 2
+        arr.append(i)
+    return arr
 
 """
 Time and Space Analysis for problem 4:
-- When do resizes happen?
-- What is the worst-case for a single append?
-- What is the amortized time per append overall?
-- Space complexity:
-- Why does doubling reduce the cost overall?
+- When do resizes happen? when current length equals capacity
+- What is the worst-case for a single append? copying all elements, so 0(n)
+- What is the amortized time per append overall? 0(1)
+- Space complexity: 0(n) for the list
+- Why does doubling reduce the cost overall? fewer resizes needed
 """
 
 
@@ -98,15 +125,18 @@ Time and Space Analysis for problem 4:
 # Because: [1, 1+2, 1+2+3, 1+2+3+4]
 
 def running_total(nums):
-    # Your code here
-    pass
-
+    result = []
+    current_sum = 0
+    for num in nums:
+        current_sum += num
+        result.append(current_sum)
+    return result
 """
 Time and Space Analysis for problem 5:
-- Best-case:
-- Worst-case:
-- Average-case:
+- Best-case: 0(n)
+- Worst-case: 0(n)
+- Average-case: 0(n)
 - Space complexity:
-- Why this approach?
-- Could it be optimized?
+- Why this approach? simple and efficient
+- Could it be optimized? yes, if you can modify the original list
 """
